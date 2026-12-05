@@ -4,34 +4,14 @@
   "creator": "@verikoolguy",
   "records": [
     {
-      "id": "rec-001",
-      "runner": "TileHopper",
-      "timeMs": 46820,
+      "id": "at-1796510800550-answ",
+      "runner": "el neighbor",
+      "timeMs": 318540,
       "category": "Any%",
-      "refreshRate": "90Hz",
-      "proofUrl": "https://www.tiktok.com/@verikoolguy",
-      "notes": "Clean tile skips with timer start and end visible.",
-      "createdAt": 1732500001000
-    },
-    {
-      "id": "rec-002",
-      "runner": "AquaDash",
-      "timeMs": 49150,
-      "category": "Shortcuts Allowed",
-      "refreshRate": "90Hz",
-      "proofUrl": "https://www.tiktok.com/@verikoolguy",
-      "notes": "Approved shortcut route without glitches or ADB tweaks.",
-      "createdAt": 1732500002000
-    },
-    {
-      "id": "rec-003",
-      "runner": "AeroMonke",
-      "timeMs": 51490,
-      "category": "Glitchless",
       "refreshRate": "72Hz",
-      "proofUrl": "https://www.tiktok.com/@verikoolguy",
-      "notes": "Full standard route at 72Hz.",
-      "createdAt": 1732500003000
+      "proofUrl": "https://youtu.be/lkZ7_3su7jU",
+      "notes": "",
+      "createdAt": 1796510800550
     }
   ]
 }
