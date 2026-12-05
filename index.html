@@ -278,8 +278,8 @@
         </form>
 
         <div class="pt-3 border-t border-violetBorder/70 text-[11px] text-purple-300/70 space-y-1">
-          <p>Default password: <code class="text-softLavender font-mono">aquatiles2026</code></p>
-          <p>For stronger static-site protection, replace <code class="text-softLavender font-mono">eee</code> in the script with the SHA-256 hex digest of your own password.</p>
+          <p>Default password: <code class="text-softLavender font-mono">verikooltiles2026</code></p>
+          <p>For stronger static-site protection, replace <code class="text-softLavender font-mono">ADMIN_PASSWORD_SHA256</code> in the script with the SHA-256 hex digest of your own password.</p>
         </div>
       </div>
 
@@ -378,6 +378,42 @@
           </div>
         </div>
 
+        <!-- Subtle Board Note & Rule Tweaks (for unfinished follow-up details) -->
+        <div class="aero-tile-card border border-violetBorder rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-extrabold text-white">Board Note &amp; Rule Tweaks</h4>
+              <p class="text-xs text-purple-300/75">Optional extra note shown below the rules header or quick rule detail adjustments (your previous message ended after &ldquo;and &rdquo;).</p>
+            </div>
+            <button id="adminSaveCustomNoteBtn" type="button" class="px-3 py-1.5 rounded-xl bg-elevatedPurple hover:bg-violetGlow/40 border border-violetBorder text-xs font-bold text-softLavender transition cursor-pointer">
+              Save Extra Note
+            </button>
+          </div>
+
+          <div>
+            <label for="adminExtraNoteInput" class="block text-xs font-semibold text-purple-200 mb-1">Extra Leaderboard / Submission Note</label>
+            <input id="adminExtraNoteInput" type="text" placeholder="Add any extra note or reminder for AquaTiles..." class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-purple-400/40 outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+            <div>
+              <label for="adminRuleSelect" class="block text-xs font-semibold text-purple-200 mb-1">Quick-Edit Rule (1st – 8th)</label>
+              <select id="adminRuleSelect" class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none cursor-pointer">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <div>
+              <label for="adminRuleDetailInput" class="block text-xs font-semibold text-purple-200 mb-1">Rule Text</label>
+              <div class="flex gap-2">
+                <input id="adminRuleDetailInput" type="text" class="flex-1 bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none" />
+                <button id="adminSaveRuleBtn" type="button" class="px-3 py-2 rounded-xl bg-violetGlow hover:bg-purple-500 text-xs font-bold text-white shrink-0 transition cursor-pointer">
+                  Update Rule
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- records.json Editor & Export -->
         <div class="aero-tile-card border border-violetBorder rounded-2xl p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -456,10 +492,11 @@
       const FALLBACK_JSON_PATH = './data/records.json';
 
       const STORAGE_RECORDS_KEY = 'aquatiles_records_v1';
+      const STORAGE_EXTRA_NOTE_KEY = 'aquatiles_extra_note_v1';
       const SYNC_CHANNEL_NAME = 'aquatiles_leaderboard_sync_v1';
 
-      // Default password is "aquatiles2026". Replace this SHA-256 hex digest for custom production security.
-      const ADMIN_PASSWORD_SHA256 = 'verikooltiles2026';
+      // Default password is "verikooltiles2026". Replace this SHA-256 hex digest for custom production security.
+      const ADMIN_PASSWORD_SHA256 = '64f7dfab805411c20b67d1b00ab56a71868fe6828741fd52fa86ba732b34bdbf';
 
       const CATEGORIES = ['All Runs', 'Any%', 'Glitchless', 'Shortcuts Allowed'];
 
@@ -550,6 +587,7 @@
 
       const state = {
         records: [],
+        extraNote: '',
         selectedCategory: 'All Runs',
         searchQuery: '',
         sortBy: 'fastest',
@@ -742,11 +780,24 @@
         }
       }
 
-      async function fetchJsonFile(path) {
-        const response = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status} for ${path}`);
+      function readStoredExtraNote() {
+        try {
+          return window.localStorage.getItem(STORAGE_EXTRA_NOTE_KEY) || '';
+        } catch (_err) {
+          return '';
         }
+      }
+
+      function saveExtraNote(noteText) {
+        state.extraNote = String(noteText || '').trim();
+        try {
+          window.localStorage.setItem(STORAGE_EXTRA_NOTE_KEY, state.extraNote);
+        } catch (_err) {
+          // Ignore storage errors
+        }
+        renderRulesGrid();
+        showToast('Saved extra note.', 'purple');
+      }
         return response.json();
       }
 
@@ -1048,7 +1099,14 @@
 
       function renderRulesGrid() {
         const grid = document.getElementById('rulesListGrid');
-        grid.innerHTML = OFFICIAL_RULES.map((rule) => {
+        const noteHtml = state.extraNote
+          ? `<div class="md:col-span-2 bg-elevatedPurple/55 border border-neonPurple/40 rounded-2xl px-4 py-3 text-xs sm:text-sm text-softLavender">
+               <span class="font-mono uppercase text-[11px] tracking-wider text-amber-300 mr-2">Note:</span>
+               <span>${escapeHtml(state.extraNote)}</span>
+             </div>`
+          : '';
+
+        grid.innerHTML = noteHtml + OFFICIAL_RULES.map((rule) => {
           const badgeCls = rule.strict
             ? 'bg-neonPurple/20 text-softLavender border-neonPurple/40'
             : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35';
@@ -1097,6 +1155,16 @@
       function renderAdminStudio() {
         document.getElementById('adminRunsCount').textContent = String(state.records.length);
         document.getElementById('adminJsonTextarea').value = buildRecordsJsonString();
+        document.getElementById('adminExtraNoteInput').value = state.extraNote;
+
+        const ruleSelect = document.getElementById('adminRuleSelect');
+        const currentRuleIdx = parseInt(ruleSelect.value || '0', 10) || 0;
+        ruleSelect.innerHTML = OFFICIAL_RULES.map(
+          (r, i) => `<option value="${i}">${escapeHtml(r.order)} — ${escapeHtml(r.title)}</option>`
+        ).join('');
+        ruleSelect.value = String(Math.min(Math.max(currentRuleIdx, 0), OFFICIAL_RULES.length - 1));
+        document.getElementById('adminRuleDetailInput').value =
+          OFFICIAL_RULES[parseInt(ruleSelect.value, 10)].detail;
 
         const listEl = document.getElementById('adminRunsList');
         if (state.records.length === 0) {
@@ -1347,25 +1415,24 @@
           }
         });
 
-        document.getElementById('lockAdminBtn').addEventListener('click', () => {
-          state.adminUnlocked = false;
-          resetAdminForm();
-          applyViewRouting();
-          showToast('Admin studio locked.', 'purple');
+        document.getElementById('adminSaveCustomNoteBtn').addEventListener('click', () => {
+          saveExtraNote(document.getElementById('adminExtraNoteInput').value);
         });
 
-        // Admin Actions
-        document.getElementById('adminRunForm').addEventListener('submit', handleAdminRunSubmit);
-        document.getElementById('adminCancelEditBtn').addEventListener('click', resetAdminForm);
-        document.getElementById('adminFetchRemoteBtn').addEventListener('click', () => {
-          fetchRemoteOrLocalRecords(true);
+        document.getElementById('adminRuleSelect').addEventListener('change', (e) => {
+          const idx = parseInt(e.target.value, 10) || 0;
+          if (OFFICIAL_RULES[idx]) {
+            document.getElementById('adminRuleDetailInput').value = OFFICIAL_RULES[idx].detail;
+          }
         });
-        document.getElementById('adminToggleSampleBtn').addEventListener('click', () => {
-          saveAndPublishRecords(SAMPLE_RUNS, 'Loaded sample runs and synced #leaderboard.');
-        });
-        document.getElementById('adminClearAllBtn').addEventListener('click', () => {
-          resetAdminForm();
-          saveAndPublishRecords([], 'Cleared all runs and synced #leaderboard.');
+
+        document.getElementById('adminSaveRuleBtn').addEventListener('click', () => {
+          const idx = parseInt(document.getElementById('adminRuleSelect').value, 10) || 0;
+          const updatedDetail = document.getElementById('adminRuleDetailInput').value.trim();
+          if (!OFFICIAL_RULES[idx] || !updatedDetail) return;
+          OFFICIAL_RULES[idx].detail = updatedDetail;
+          renderRulesGrid();
+          showToast(`Updated ${OFFICIAL_RULES[idx].order} rule.`, 'purple');
         });
 
         document.getElementById('adminApplyJsonBtn').addEventListener('click', applyAdminTextareaJson);
@@ -1374,6 +1441,7 @@
       }
 
       function init() {
+        state.extraNote = readStoredExtraNote();
         renderRulesGrid();
         bindEvents();
         applyViewRouting();
