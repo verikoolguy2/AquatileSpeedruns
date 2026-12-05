@@ -276,11 +276,6 @@
             Unlock #admin
           </button>
         </form>
-
-        <div class="pt-3 border-t border-violetBorder/70 text-[11px] text-purple-300/70 space-y-1">
-          <p>Default password: <code class="text-softLavender font-mono">verikooltiles2026</code></p>
-          <p>For stronger static-site protection, replace <code class="text-softLavender font-mono">ADMIN_PASSWORD_SHA256</code> in the script with the SHA-256 hex digest of your own password.</p>
-        </div>
       </div>
 
       <!-- Unlocked Admin Studio -->
@@ -493,10 +488,11 @@
 
       const STORAGE_RECORDS_KEY = 'aquatiles_records_v1';
       const STORAGE_EXTRA_NOTE_KEY = 'aquatiles_extra_note_v1';
+      const STORAGE_RULES_KEY = 'aquatiles_rules_v1';
       const SYNC_CHANNEL_NAME = 'aquatiles_leaderboard_sync_v1';
 
-      // Default password is "verikooltiles2026". Replace this SHA-256 hex digest for custom production security.
-      const ADMIN_PASSWORD_SHA256 = '64f7dfab805411c20b67d1b00ab56a71868fe6828741fd52fa86ba732b34bdbf';
+      // Admin password for #admin studio
+      const ADMIN_PASSWORD = 'verikooltiles2026';
 
       const CATEGORIES = ['All Runs', 'Any%', 'Glitchless', 'Shortcuts Allowed'];
 
@@ -613,24 +609,8 @@
       // =========================================================================
       // CRYPTO & PASSWORD HELPERS
       // =========================================================================
-      async function sha256Hex(text) {
-        const encoder = new TextEncoder();
-        const data = encoder.encode(text);
-        if (window.crypto && window.crypto.subtle) {
-          const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
-          const hashArray = Array.from(new Uint8Array(hashBuffer));
-          return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
-        }
-        // Fallback deterministic FNV-1a 256-bit style expansion if subtle crypto is unavailable
-        let h1 = 0x811c9dc5;
-        let h2 = 0x01000193;
-        for (let i = 0; i < data.length; i++) {
-          h1 ^= data[i];
-          h1 = Math.imul(h1, 0x01000193);
-          h2 ^= data[i] + i;
-          h2 = Math.imul(h2, 0x85ebca6b);
-        }
-        return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).repeat(4);
+      function isValidAdminPassword(entered) {
+        return String(entered || '').trim() === ADMIN_PASSWORD;
       }
 
       // =========================================================================
@@ -785,6 +765,30 @@
           return window.localStorage.getItem(STORAGE_EXTRA_NOTE_KEY) || '';
         } catch (_err) {
           return '';
+        }
+      }
+
+      function loadStoredRules() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_RULES_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return;
+          parsed.forEach((item, idx) => {
+            if (OFFICIAL_RULES[idx] && item && typeof item.detail === 'string' && item.detail.trim()) {
+              OFFICIAL_RULES[idx].detail = item.detail.trim();
+            }
+          });
+        } catch (_err) {
+          // Ignore invalid stored rules
+        }
+      }
+
+      function saveStoredRules() {
+        try {
+          window.localStorage.setItem(STORAGE_RULES_KEY, JSON.stringify(OFFICIAL_RULES));
+        } catch (_err) {
+          // Ignore storage errors
         }
       }
 
@@ -1406,12 +1410,11 @@
         });
 
         // Admin Password Gate & Lock
-        document.getElementById('adminUnlockForm').addEventListener('submit', async (e) => {
+        document.getElementById('adminUnlockForm').addEventListener('submit', (e) => {
           e.preventDefault();
           const inputEl = document.getElementById('adminPasswordInput');
           const errEl = document.getElementById('adminPasswordError');
-          const digest = await sha256Hex(inputEl.value);
-          if (digest === ADMIN_PASSWORD_SHA256) {
+          if (isValidAdminPassword(inputEl.value)) {
             state.adminUnlocked = true;
             inputEl.value = '';
             errEl.classList.add('hidden');
@@ -1420,6 +1423,28 @@
           } else {
             errEl.classList.remove('hidden');
           }
+        });
+
+        document.getElementById('lockAdminBtn').addEventListener('click', () => {
+          state.adminUnlocked = false;
+          applyViewRouting();
+          showToast('Admin studio locked.', 'purple');
+        });
+
+        document.getElementById('adminRunForm').addEventListener('submit', handleAdminRunSubmit);
+        document.getElementById('adminCancelEditBtn').addEventListener('click', resetAdminForm);
+
+        document.getElementById('adminFetchRemoteBtn').addEventListener('click', () => {
+          fetchRemoteOrLocalRecords(true);
+        });
+
+        document.getElementById('adminToggleSampleBtn').addEventListener('click', () => {
+          saveAndPublishRecords(SAMPLE_RUNS, 'Loaded sample runs into #leaderboard.');
+        });
+
+        document.getElementById('adminClearAllBtn').addEventListener('click', () => {
+          resetAdminForm();
+          saveAndPublishRecords([], 'Cleared all runs.');
         });
 
         document.getElementById('adminSaveCustomNoteBtn').addEventListener('click', () => {
@@ -1438,6 +1463,7 @@
           const updatedDetail = document.getElementById('adminRuleDetailInput').value.trim();
           if (!OFFICIAL_RULES[idx] || !updatedDetail) return;
           OFFICIAL_RULES[idx].detail = updatedDetail;
+          saveStoredRules();
           renderRulesGrid();
           showToast(`Updated ${OFFICIAL_RULES[idx].order} rule.`, 'purple');
         });
@@ -1448,6 +1474,7 @@
       }
 
       function init() {
+        loadStoredRules();
         state.extraNote = readStoredExtraNote();
         renderRulesGrid();
         bindEvents();
