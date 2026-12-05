@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaTiles — OG Fun Monke Horror World Records (@verikoolguy)</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for crisp tabular speedrun times -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            voidBlack: '#07050c',
+            abyssPurple: '#0e0819',
+            cardPurple: '#140c24',
+            elevatedPurple: '#22133d',
+            violetBorder: '#351f5e',
+            violetGlow: '#7c3aed',
+            neonPurple: '#a855f7',
+            softLavender: '#d8b4fe',
+            wrGold: '#fbbf24',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #07050c;
+      color: #f5f3ff;
+      font-family: 'Inter', system-ui, sans-serif;
+      /* Deep black & rich purple with subtle Frutiger Aero tile/glass grid and violet glow */
+      background-image:
+        radial-gradient(circle at 14% 0%, rgba(124, 58, 237, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 8%, rgba(168, 85, 247, 0.14), transparent 40%),
+        linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      overflow-x: hidden;
+    }
+
+    .aero-tile-card {
+      background: linear-gradient(165deg, rgba(34, 19, 61, 0.72) 0%, rgba(20, 12, 36, 0.94) 55%, rgba(14, 8, 25, 0.98) 100%);
+      box-shadow: inset 0 1px 0 0 rgba(216, 180, 254, 0.16), 0 18px 40px -15px rgba(0, 0, 0, 0.75);
+    }
+
+    .tabular-nums-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0714;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3b2269;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7c3aed;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-purple-50 selection:bg-purple-500/35 selection:text-purple-100">
+
+  <!-- Top Navigation & Creator Header -->
+  <header class="border-b border-violetBorder/90 bg-abyssPurple/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violetGlow/40 via-neonPurple/25 to-fuchsia-500/20 border border-neonPurple/50 flex items-center justify-center shadow-lg shadow-violetGlow/25 shrink-0">
+          <!-- Inline SVG Tile / Crown Icon -->
+          <svg class="w-5 h-5 text-softLavender" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold tracking-tight text-base sm:text-lg text-white">AquaTiles World Records</span>
+            <span class="text-[11px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-neonPurple/20 text-softLavender border border-neonPurple/40 hidden sm:inline-block">
+              OG Fun Monke Horror
+            </span>
+          </div>
+          <p class="text-xs text-purple-300/75 truncate hidden md:block">
+            Created by @verikoolguy • AquaTiles Speedrun Board
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="reloadJsonBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-elevatedPurple/90 hover:bg-violetGlow/35 border border-neonPurple/35 text-xs sm:text-sm font-semibold text-softLavender transition cursor-pointer" title="Reload records">
+          <svg class="w-4 h-4 text-softLavender" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Reload</span>
+        </button>
+
+        <a id="headerAdminLink" href="#admin" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-elevatedPurple hover:bg-purple-900/60 border border-violetBorder text-xs sm:text-sm font-semibold text-purple-100 transition">
+          <svg class="w-4 h-4 text-softLavender" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0-1.657 1.343-3 3-3s3 1.343 3 3v2h-6v-2zm-6 2v-2a6 6 0 1112 0v2h1a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2h1z" />
+          </svg>
+          <span>Admin</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- MAIN LEADERBOARD VIEW (#leaderboard)                                  -->
+    <!-- ===================================================================== -->
+    <div id="leaderboardView" class="space-y-6">
+      <!-- Speedrun.com Style Summary Strip -->
+      <section aria-label="Leaderboard Summary" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="aero-tile-card border border-violetBorder rounded-2xl p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-purple-300/75">World Record</div>
+          <div id="statWrTime" class="text-lg sm:text-xl font-black text-amber-300 tabular-nums-mono mt-1">--:--:--.--</div>
+          <div id="statWrHolder" class="text-xs text-purple-200/80 truncate mt-0.5">none</div>
+        </div>
+        <div class="aero-tile-card border border-violetBorder rounded-2xl p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-purple-300/75">Total Ranked Runs</div>
+          <div id="statTotalRuns" class="text-lg sm:text-xl font-black text-white tabular-nums-mono mt-1">0</div>
+          <div class="text-xs text-purple-200/80 mt-0.5">Top 10 board slots</div>
+        </div>
+        <div class="aero-tile-card border border-violetBorder rounded-2xl p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-purple-300/75">Active Categories</div>
+          <div id="statActiveCategories" class="text-lg sm:text-xl font-black text-softLavender tabular-nums-mono mt-1">0 / 3</div>
+          <div class="text-xs text-purple-200/80 mt-0.5">Any% • Glitchless • Shortcuts</div>
+        </div>
+        <div class="aero-tile-card border border-violetBorder rounded-2xl p-4">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-purple-300/75">Refresh Lock</div>
+          <div class="text-lg sm:text-xl font-black text-white tabular-nums-mono mt-1">72Hz / 90Hz</div>
+          <div class="text-xs text-purple-200/80 mt-0.5">No high preds or ADB tweaks</div>
+        </div>
+      </section>
+
+      <!-- Speedrun.com Style Leaderboard Board -->
+      <section id="sectionLeaderboard" class="aero-tile-card border border-violetBorder rounded-2xl overflow-hidden">
+        <div class="p-5 bg-elevatedPurple/65 border-b border-violetBorder space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-lg sm:text-xl font-extrabold text-white">AquaTiles Leaderboard</h2>
+                <span id="rankedCountBadge" class="text-xs font-mono px-2.5 py-0.5 rounded-full bg-neonPurple/20 text-softLavender border border-neonPurple/35">
+                  0 / 10 ranked
+                </span>
+              </div>
+              <p class="text-xs text-purple-300/75 mt-0.5">
+                Click any ranked run row to inspect full run details and proof link. Unfilled slots show <code class="text-purple-200">none --:--:--.--</code>.
+              </p>
+            </div>
+            <div class="text-xs font-mono text-purple-300/80">
+              View: <span class="text-softLavender font-bold">#leaderboard</span>
+            </div>
+          </div>
+
+          <!-- Speedrun.com Style Category Tabs -->
+          <div id="categoryTabsContainer" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Runner Search & Sort Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="sm:col-span-2">
+              <label for="searchRunnerInput" class="sr-only">Search by runner name</label>
+              <input id="searchRunnerInput" type="text" placeholder="Search by runner name..." class="w-full bg-voidBlack/90 border border-violetBorder focus:border-neonPurple rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-purple-400/45 outline-none transition" />
+            </div>
+            <div>
+              <label for="sortRecordsSelect" class="sr-only">Sort leaderboard</label>
+              <select id="sortRecordsSelect" class="w-full bg-voidBlack/90 border border-violetBorder focus:border-neonPurple rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none transition cursor-pointer">
+                <option value="fastest">Sort: Fastest Time (WR)</option>
+                <option value="slowest">Sort: Slowest Time</option>
+                <option value="newest">Sort: Newest Run</option>
+                <option value="runner">Sort: Runner (A–Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Speedrun.com Style Ranked Table (Desktop) + Responsive Cards (Mobile) -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-voidBlack/75 border-b border-violetBorder text-[11px] font-mono uppercase tracking-wider text-purple-300/80">
+                <th class="py-3 px-4 sm:px-5 w-20">Rank</th>
+                <th class="py-3 px-4">Runner</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Refresh</th>
+                <th class="py-3 px-4">Time</th>
+                <th class="py-3 px-4">Gap to WR</th>
+                <th class="py-3 px-4 sm:px-5 text-right">Proof</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardTableBody" class="divide-y divide-violetBorder/60 text-xs sm:text-sm">
+              <!-- Populated dynamically with 1st through 10th slots -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Official AquaTiles Speedrun Rules (1st through 8th) -->
+      <section id="sectionRules" class="aero-tile-card border border-violetBorder rounded-2xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-violetBorder/80 pb-4">
+          <div>
+            <div class="text-[11px] font-mono uppercase tracking-widest text-softLavender">Official Map Rules • AquaTiles</div>
+            <h2 class="text-xl sm:text-2xl font-black text-white mt-0.5">AquaTiles Speedrun Rules (1st – 8th)</h2>
+            <p class="text-xs sm:text-sm text-purple-200/80 mt-1">
+              If you would like to submit your time record, DM <strong class="text-amber-300">@verikoolguy</strong> on Discord or TikTok.
+            </p>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-voidBlack/85 border border-violetBorder text-xs font-mono text-purple-200 shrink-0">
+            Submit: <strong class="text-amber-300">@verikoolguy</strong>
+          </div>
+        </div>
+
+        <div id="rulesListGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <!-- Populated dynamically from the 8 official AquaTiles rules -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HIDDEN / PASSWORD-PROTECTED ADMIN VIEW (#admin)                       -->
+    <!-- ===================================================================== -->
+    <section id="adminView" class="hidden space-y-6">
+      <!-- Top Bar for #admin -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-cardPurple border border-violetBorder rounded-2xl px-5 py-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold bg-neonPurple/20 text-softLavender border border-neonPurple/40">#admin</span>
+          <span class="text-sm font-extrabold text-white">AquaTiles Record Studio</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="lockAdminBtn" type="button" class="hidden px-3 py-1.5 rounded-xl bg-voidBlack hover:bg-rose-950/60 border border-rose-500/35 text-xs font-bold text-rose-300 transition cursor-pointer">
+            Lock
+          </button>
+          <a href="#leaderboard" class="px-3 py-1.5 rounded-xl bg-elevatedPurple hover:bg-violetGlow/40 border border-violetBorder text-xs font-bold text-white transition">
+            Back to #leaderboard
+          </a>
+        </div>
+      </div>
+
+      <!-- Password Gate (Shown when locked) -->
+      <div id="adminPasswordGate" class="aero-tile-card border border-violetBorder rounded-2xl p-6 sm:p-8 max-w-lg mx-auto space-y-4">
+        <div class="space-y-1">
+          <div class="text-[11px] font-mono uppercase tracking-widest text-softLavender">Protected Route</div>
+          <h2 class="text-xl font-black text-white">Unlock Admin Studio</h2>
+          <p class="text-xs sm:text-sm text-purple-200/75">
+            Enter the admin password to manage AquaTiles runs, sync live updates, and export <code class="text-softLavender">records.json</code>.
+          </p>
+        </div>
+
+        <form id="adminUnlockForm" class="space-y-3.5">
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-semibold text-purple-200 mb-1">Password</label>
+            <input id="adminPasswordInput" type="password" autocomplete="current-password" required placeholder="Enter admin password" class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-purple-400/40 outline-none transition" />
+          </div>
+          <p id="adminPasswordError" class="hidden text-xs text-rose-400">Incorrect password. Access remains locked.</p>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-violetGlow hover:bg-purple-500 text-white font-bold text-sm shadow-lg shadow-violetGlow/30 transition cursor-pointer">
+            Unlock #admin
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-violetBorder/70 text-[11px] text-purple-300/70 space-y-1">
+          <p>Default password: <code class="text-softLavender font-mono">aquatiles2026</code></p>
+          <p>For stronger static-site protection, replace <code class="text-softLavender font-mono">ADMIN_PASSWORD_SHA256</code> in the script with the SHA-256 hex digest of your own password.</p>
+        </div>
+      </div>
+
+      <!-- Unlocked Admin Studio -->
+      <div id="adminStudioPanel" class="hidden space-y-6">
+        <!-- Quick Actions Toolbar -->
+        <div class="aero-tile-card border border-violetBorder rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-white">Leaderboard Management &amp; Sync</h3>
+            <p class="text-xs text-purple-300/75">Changes publish immediately to <code class="text-softLavender">#leaderboard</code> across open tabs and local storage.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="adminFetchRemoteBtn" type="button" class="px-3 py-2 rounded-xl bg-elevatedPurple hover:bg-violetGlow/35 border border-violetBorder text-xs font-bold text-softLavender transition cursor-pointer">
+              Fetch Remote JSON
+            </button>
+            <button id="adminToggleSampleBtn" type="button" class="px-3 py-2 rounded-xl bg-elevatedPurple hover:bg-violetGlow/35 border border-violetBorder text-xs font-bold text-purple-100 transition cursor-pointer">
+              Load Sample Runs
+            </button>
+            <button id="adminClearAllBtn" type="button" class="px-3 py-2 rounded-xl bg-voidBlack hover:bg-rose-950/60 border border-rose-500/35 text-xs font-bold text-rose-300 transition cursor-pointer">
+              Clear All Runs
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Add / Edit Run Form -->
+          <div class="lg:col-span-5 aero-tile-card border border-violetBorder rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="adminFormHeading" class="text-base font-extrabold text-white">Add Speedrun Record</h4>
+              <button id="adminCancelEditBtn" type="button" class="hidden px-2.5 py-1 rounded-lg bg-elevatedPurple hover:bg-purple-900 border border-violetBorder text-xs font-semibold text-purple-200 transition cursor-pointer">
+                Cancel Edit
+              </button>
+            </div>
+
+            <form id="adminRunForm" class="space-y-3">
+              <input type="hidden" id="adminEditRunId" value="" />
+
+              <div>
+                <label for="adminRunnerInput" class="block text-xs font-semibold text-purple-200 mb-1">Runner Name *</label>
+                <input id="adminRunnerInput" type="text" required placeholder="e.g. MonkeDash" class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3.5 py-2 text-sm text-white placeholder-purple-400/40 outline-none" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="adminTimeInput" class="block text-xs font-semibold text-purple-200 mb-1">Time *</label>
+                  <input id="adminTimeInput" type="text" required placeholder="00:00:48.25 or 48.25" class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3.5 py-2 text-sm font-mono text-white placeholder-purple-400/40 outline-none" />
+                </div>
+                <div>
+                  <label for="adminCategorySelect" class="block text-xs font-semibold text-purple-200 mb-1">Category *</label>
+                  <select id="adminCategorySelect" class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3 py-2 text-sm text-white outline-none cursor-pointer">
+                    <option value="Any%">Any%</option>
+                    <option value="Glitchless">Glitchless</option>
+                    <option value="Shortcuts Allowed">Shortcuts Allowed</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="adminRefreshSelect" class="block text-xs font-semibold text-purple-200 mb-1">Refresh Rate *</label>
+                  <select id="adminRefreshSelect" class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3 py-2 text-sm text-white outline-none cursor-pointer">
+                    <option value="90Hz">90Hz</option>
+                    <option value="72Hz">72Hz</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="adminProofInput" class="block text-xs font-semibold text-purple-200 mb-1">Proof Video URL *</label>
+                  <input id="adminProofInput" type="url" required placeholder="https://..." class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3.5 py-2 text-sm text-white placeholder-purple-400/40 outline-none" />
+                </div>
+              </div>
+
+              <div>
+                <label for="adminNotesInput" class="block text-xs font-semibold text-purple-200 mb-1">Notes</label>
+                <input id="adminNotesInput" type="text" placeholder="Route details, timer start/end check..." class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl px-3.5 py-2 text-sm text-white placeholder-purple-400/40 outline-none" />
+              </div>
+
+              <p id="adminTimeError" class="hidden text-xs text-rose-400">
+                Invalid time format. Use seconds (48.25), mm:ss.ms (01:12.34), or hh:mm:ss.ms (00:01:12.34).
+              </p>
+
+              <button id="adminSubmitRunBtn" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-violetGlow hover:bg-purple-500 text-white font-bold text-sm shadow-lg shadow-violetGlow/30 transition cursor-pointer">
+                Save &amp; Publish Run
+              </button>
+            </form>
+          </div>
+
+          <!-- Manage / Reorder / Delete Runs -->
+          <div class="lg:col-span-7 aero-tile-card border border-violetBorder rounded-2xl p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-base font-extrabold text-white">Stored Runs (<span id="adminRunsCount">0</span>)</h4>
+              <span class="text-xs font-mono text-purple-300/75">Top 10 rank on #leaderboard</span>
+            </div>
+            <div id="adminRunsList" class="divide-y divide-violetBorder/60 bg-voidBlack/70 border border-violetBorder rounded-xl max-h-[420px] overflow-y-auto">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- records.json Editor & Export -->
+        <div class="aero-tile-card border border-violetBorder rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-base font-extrabold text-white">records.json Editor &amp; Export</h4>
+              <p class="text-xs text-purple-300/75">Edit raw JSON directly, apply to live state, or copy/download <code class="text-softLavender">records.json</code>.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="adminApplyJsonBtn" type="button" class="px-3 py-1.5 rounded-xl bg-elevatedPurple hover:bg-violetGlow/40 border border-violetBorder text-xs font-bold text-white transition cursor-pointer">
+                Apply &amp; Publish JSON
+              </button>
+              <button id="adminCopyJsonBtn" type="button" class="px-3 py-1.5 rounded-xl bg-voidBlack hover:bg-purple-950 border border-violetBorder text-xs font-bold text-purple-100 transition cursor-pointer">
+                Copy records.json
+              </button>
+              <button id="adminDownloadJsonBtn" type="button" class="px-3 py-1.5 rounded-xl bg-violetGlow hover:bg-purple-500 text-xs font-bold text-white transition cursor-pointer">
+                Download records.json
+              </button>
+            </div>
+          </div>
+
+          <textarea id="adminJsonTextarea" rows="9" class="w-full bg-voidBlack border border-violetBorder focus:border-neonPurple rounded-xl p-3.5 text-xs font-mono text-purple-100 outline-none"></textarea>
+          <p id="adminJsonStatus" class="text-xs text-purple-300/80"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Run Details Modal (Opened when clicking a run row) -->
+  <div id="runDetailsModal" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-cardPurple border border-violetBorder rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 bg-elevatedPurple border-b border-violetBorder flex items-center justify-between">
+        <div>
+          <div id="detailRankBadge" class="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-bold">1st Place</div>
+          <h3 id="detailRunnerTitle" class="text-lg font-extrabold text-white">Runner</h3>
+        </div>
+        <button id="closeRunDetailsBtn" type="button" class="p-2 rounded-xl bg-voidBlack hover:bg-purple-950 text-purple-300 hover:text-white border border-violetBorder transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="runDetailsBody" class="p-6 space-y-3 text-xs sm:text-sm text-purple-100">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-violetBorder/80 bg-abyssPurple/85 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-purple-300/75">
+      <div>
+        <span class="font-bold text-white">AquaTiles</span> • <span class="text-softLavender">OG Fun Monke Horror</span> • Created by <span class="font-bold text-white">@verikoolguy</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>DM <span class="text-amber-300 font-semibold">@verikoolguy</span> on Discord or TikTok to submit runs</span>
+        <a href="#admin" class="text-purple-300/60 hover:text-softLavender transition">Admin</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Banner (No alert() used) -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 max-w-sm">
+    <div class="px-4 py-3 rounded-xl bg-elevatedPurple border border-neonPurple/60 text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2.5">
+      <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-neonPurple shrink-0"></span>
+      <span id="toastMessage">Updated</span>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      const GITHUB_RAW_JSON_URL = 'https://raw.githubusercontent.com/verikoolguy2/AquatileSpeedruns/main/records.json';
+      const PRIMARY_JSON_PATH = './records.json';
+      const FALLBACK_JSON_PATH = './data/records.json';
+
+      const STORAGE_RECORDS_KEY = 'aquatiles_records_v1';
+      const SYNC_CHANNEL_NAME = 'aquatiles_leaderboard_sync_v1';
+
+      // Default password is "aquatiles2026". Replace this SHA-256 hex digest for custom production security.
+      const ADMIN_PASSWORD_SHA256 = '6c2e434784d41e4d13e119a911be0a50a31cf5689897c1e34183b41f77f51be1';
+
+      const CATEGORIES = ['All Runs', 'Any%', 'Glitchless', 'Shortcuts Allowed'];
+
+      const SAMPLE_RUNS = [
+        {
+          id: 'sample-1',
+          runner: 'TileHopper',
+          timeMs: 46820,
+          category: 'Any%',
+          refreshRate: '90Hz',
+          proofUrl: 'https://www.tiktok.com/@verikoolguy',
+          notes: 'Clean tile skips with timer start and finish shown.',
+          createdAt: 1732500001000
+        },
+        {
+          id: 'sample-2',
+          runner: 'AeroMonke',
+          timeMs: 51490,
+          category: 'Glitchless',
+          refreshRate: '72Hz',
+          proofUrl: 'https://www.tiktok.com/@verikoolguy',
+          notes: 'Full standard route at 72Hz.',
+          createdAt: 1732500002000
+        },
+        {
+          id: 'sample-3',
+          runner: 'AquaDash',
+          timeMs: 49150,
+          category: 'Shortcuts Allowed',
+          refreshRate: '90Hz',
+          proofUrl: 'https://www.tiktok.com/@verikoolguy',
+          notes: 'Used approved shortcut route on second room.',
+          createdAt: 1732500003000
+        }
+      ];
+
+      // Official AquaTiles Speedrun Rules (1st through 8th)
+      const OFFICIAL_RULES = [
+        {
+          order: '1st',
+          title: 'No Mods',
+          detail: '1st: No Mods',
+          strict: true
+        },
+        {
+          order: '2nd',
+          title: 'No editing the video of record submission',
+          detail: '2nd: No editing the video of record submission',
+          strict: true
+        },
+        {
+          order: '3rd',
+          title: 'You are allowed to make shortcuts',
+          detail: '3rd: You are allowed to make shortcuts',
+          strict: false
+        },
+        {
+          order: '4th',
+          title: 'No tracking glitch',
+          detail: '4th: No tracking glitch, if any sort of tracking glitch (for running fast) is seen, it will be classified as an invalid run.',
+          strict: true
+        },
+        {
+          order: '5th',
+          title: 'No glitch abusing',
+          detail: '5th: No glitch abusing, if there are any bugs to exploit and one is used in your submission, it will be classified as an invalid run.',
+          strict: true
+        },
+        {
+          order: '6th',
+          title: 'Video of submission must show the timer starting and ending',
+          detail: '6th: Video of submission must show the timer starting and ending to confirm no editing was done',
+          strict: true
+        },
+        {
+          order: '7th',
+          title: 'No high preds and 90 or 72 hertz/refresh rate',
+          detail: '7th: No high preds and you must be at 90 or 72 hertz/refresh rate',
+          strict: true
+        },
+        {
+          order: '8th',
+          title: 'No adb commands or ocular migraine',
+          detail: '8th: no adb commands to mess with the games default settings including using ocular migraine or adb commands to get you faster',
+          strict: true
+        }
+      ];
+
+      const state = {
+        records: [],
+        selectedCategory: 'All Runs',
+        searchQuery: '',
+        sortBy: 'fastest',
+        activeView: 'leaderboard',
+        adminUnlocked: false
+      };
+
+      let broadcastChannel = null;
+      if (typeof BroadcastChannel !== 'undefined') {
+        try {
+          broadcastChannel = new BroadcastChannel(SYNC_CHANNEL_NAME);
+          broadcastChannel.onmessage = (event) => {
+            if (event && event.data && event.data.type === 'records_updated' && Array.isArray(event.data.records)) {
+              state.records = normalizeRecordsPayload(event.data.records);
+              renderAll();
+            }
+          };
+        } catch (_err) {
+          broadcastChannel = null;
+        }
+      }
+
+      // =========================================================================
+      // CRYPTO & PASSWORD HELPERS
+      // =========================================================================
+      async function sha256Hex(text) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(text);
+        if (window.crypto && window.crypto.subtle) {
+          const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+        // Fallback deterministic FNV-1a 256-bit style expansion if subtle crypto is unavailable
+        let h1 = 0x811c9dc5;
+        let h2 = 0x01000193;
+        for (let i = 0; i < data.length; i++) {
+          h1 ^= data[i];
+          h1 = Math.imul(h1, 0x01000193);
+          h2 ^= data[i] + i;
+          h2 = Math.imul(h2, 0x85ebca6b);
+        }
+        return ((h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0')).repeat(4);
+      }
+
+      // =========================================================================
+      // TIME FORMATTING & PARSING
+      // =========================================================================
+      function formatFullSpeedrunTime(ms) {
+        if (typeof ms !== 'number' || !Number.isFinite(ms) || ms < 0) {
+          return '--:--:--.--';
+        }
+        const totalCentiseconds = Math.floor(ms / 10);
+        const cs = totalCentiseconds % 100;
+        const totalSeconds = Math.floor(totalCentiseconds / 100);
+        const seconds = totalSeconds % 60;
+        const totalMinutes = Math.floor(totalSeconds / 60);
+        const minutes = totalMinutes % 60;
+        const hours = Math.floor(totalMinutes / 60);
+
+        const p2 = (n) => String(n).padStart(2, '0');
+        return `${p2(hours)}:${p2(minutes)}:${p2(seconds)}.${p2(cs)}`;
+      }
+
+      function parseSpeedrunTimeToMs(raw) {
+        if (!raw || typeof raw !== 'string') return null;
+        const trimmed = raw.trim();
+        if (!trimmed) return null;
+
+        const parts = trimmed.split(':');
+        if (parts.length > 3) return null;
+
+        const secPart = parts[parts.length - 1];
+        if (!/^\d+(\.\d{1,3})?$/.test(secPart)) return null;
+        const secVal = parseFloat(secPart);
+        if (!Number.isFinite(secVal) || (parts.length > 1 && secVal >= 60)) return null;
+
+        let totalMs = Math.round(secVal * 1000);
+
+        if (parts.length >= 2) {
+          const minStr = parts[parts.length - 2];
+          if (!/^\d+$/.test(minStr)) return null;
+          const minVal = parseInt(minStr, 10);
+          if (parts.length === 3 && minVal >= 60) return null;
+          totalMs += minVal * 60 * 1000;
+        }
+
+        if (parts.length === 3) {
+          const hrStr = parts[0];
+          if (!/^\d+$/.test(hrStr)) return null;
+          const hrVal = parseInt(hrStr, 10);
+          totalMs += hrVal * 3600 * 1000;
+        }
+
+        return totalMs > 0 ? totalMs : null;
+      }
+
+      function getOrdinalLabel(rank) {
+        const ordinals = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'];
+        return ordinals[rank - 1] || `${rank}th`;
+      }
+
+      function escapeHtml(value) {
+        if (!value) return '';
+        return String(value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, tone = 'purple') {
+        const banner = document.getElementById('toastBanner');
+        const dot = document.getElementById('toastDot');
+        const text = document.getElementById('toastMessage');
+
+        text.textContent = message;
+        dot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ';
+        if (tone === 'gold') dot.classList.add('bg-amber-400');
+        else if (tone === 'error') dot.classList.add('bg-rose-400');
+        else dot.classList.add('bg-neonPurple');
+
+        banner.classList.remove('opacity-0', 'translate-y-3');
+        banner.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          banner.classList.remove('opacity-100', 'translate-y-0');
+          banner.classList.add('opacity-0', 'translate-y-3');
+        }, 2800);
+      }
+
+      // =========================================================================
+      // DATA LOADING, STORAGE & LIVE SYNC
+      // =========================================================================
+      function normalizeCategory(cat) {
+        if (cat === 'Shortcuts' || cat === 'Shortcuts Allowed') return 'Shortcuts Allowed';
+        if (cat === 'Glitchless') return 'Glitchless';
+        if (cat === 'Any%') return 'Any%';
+        return 'Any%';
+      }
+
+      function normalizeRecordsPayload(parsed) {
+        const list = Array.isArray(parsed)
+          ? parsed
+          : parsed && Array.isArray(parsed.records)
+          ? parsed.records
+          : [];
+
+        return list
+          .filter((item) => item && item.runner && typeof item.timeMs === 'number' && item.timeMs > 0)
+          .map((item, idx) => ({
+            id: item.id ? String(item.id) : `rec-${idx + 1}`,
+            runner: String(item.runner).trim(),
+            timeMs: Math.round(item.timeMs),
+            category: normalizeCategory(item.category),
+            refreshRate: item.refreshRate === '72Hz' ? '72Hz' : '90Hz',
+            proofUrl: item.proofUrl ? String(item.proofUrl).trim() : '',
+            notes: item.notes ? String(item.notes).trim() : '',
+            createdAt: typeof item.createdAt === 'number' ? item.createdAt : idx + 1
+          }));
+      }
+
+      function saveAndPublishRecords(nextRecords, toastText) {
+        state.records = normalizeRecordsPayload(nextRecords);
+        try {
+          window.localStorage.setItem(STORAGE_RECORDS_KEY, JSON.stringify(state.records));
+        } catch (_err) {
+          // Ignore storage quota errors
+        }
+        if (broadcastChannel) {
+          try {
+            broadcastChannel.postMessage({ type: 'records_updated', records: state.records });
+          } catch (_err) {
+            // Ignore channel errors
+          }
+        }
+        renderAll();
+        if (toastText) showToast(toastText, 'purple');
+      }
+
+      function readStoredRecords() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_RECORDS_KEY);
+          if (!raw) return null;
+          return normalizeRecordsPayload(JSON.parse(raw));
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      async function fetchJsonFile(path) {
+        const response = await fetch(`${path}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} for ${path}`);
+        }
+        return response.json();
+      }
+
+      async function fetchRemoteOrLocalRecords(notifyUser = false) {
+        const sources = [GITHUB_RAW_JSON_URL, PRIMARY_JSON_PATH, FALLBACK_JSON_PATH];
+
+        for (const url of sources) {
+          if (window.location.protocol === 'file:' && url.startsWith('./')) {
+            continue;
+          }
+          try {
+            const data = await fetchJsonFile(url);
+            const normalized = normalizeRecordsPayload(data);
+            saveAndPublishRecords(normalized, notifyUser ? 'Loaded records from JSON source.' : null);
+            return true;
+          } catch (_err) {
+            // Try next fallback
+          }
+        }
+
+        if (notifyUser) {
+          showToast('Could not fetch remote JSON; keeping current records.', 'error');
+        }
+        return false;
+      }
+
+      async function initialLoad(notifyUser = false) {
+        const stored = readStoredRecords();
+        if (stored !== null) {
+          state.records = stored;
+          renderAll();
+          if (notifyUser) showToast('Reloaded leaderboard records.', 'purple');
+          return;
+        }
+
+        const fetched = await fetchRemoteOrLocalRecords(notifyUser);
+        if (!fetched) {
+          state.records = [];
+          renderAll();
+          if (notifyUser) showToast('No records found; showing empty leaderboard.', 'purple');
+        }
+      }
+
+      // =========================================================================
+      // ROUTING (#leaderboard & #admin / ?page=admin)
+      // =========================================================================
+      function resolveDesiredView() {
+        const hash = (window.location.hash || '').toLowerCase();
+        if (hash === '#admin' || hash.startsWith('#admin/')) return 'admin';
+        if (hash === '#leaderboard' || hash.startsWith('#leaderboard/')) return 'leaderboard';
+
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if ((params.get('page') || '').toLowerCase() === 'admin') return 'admin';
+        } catch (_err) {
+          // Ignore URLSearchParams issues
+        }
+        return 'leaderboard';
+      }
+
+      function applyViewRouting() {
+        state.activeView = resolveDesiredView();
+        const lbView = document.getElementById('leaderboardView');
+        const admView = document.getElementById('adminView');
+        const passGate = document.getElementById('adminPasswordGate');
+        const studioPanel = document.getElementById('adminStudioPanel');
+        const lockBtn = document.getElementById('lockAdminBtn');
+
+        if (state.activeView === 'admin') {
+          lbView.classList.add('hidden');
+          admView.classList.remove('hidden');
+
+          if (state.adminUnlocked) {
+            passGate.classList.add('hidden');
+            studioPanel.classList.remove('hidden');
+            lockBtn.classList.remove('hidden');
+            renderAdminStudio();
+          } else {
+            passGate.classList.remove('hidden');
+            studioPanel.classList.add('hidden');
+            lockBtn.classList.add('hidden');
+          }
+        } else {
+          admView.classList.add('hidden');
+          lbView.classList.remove('hidden');
+        }
+      }
+
+      // =========================================================================
+      // FILTERING & SORTING
+      // =========================================================================
+      function getFilteredSortedRecords() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        const filtered = state.records.filter((rec) => {
+          const matchesCat =
+            state.selectedCategory === 'All Runs' || rec.category === state.selectedCategory;
+          if (!matchesCat) return false;
+          if (!q) return true;
+          return rec.runner.toLowerCase().includes(q);
+        });
+
+        const sorted = [...filtered];
+        if (state.sortBy === 'slowest') {
+          sorted.sort((a, b) => b.timeMs - a.timeMs);
+        } else if (state.sortBy === 'newest') {
+          sorted.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        } else if (state.sortBy === 'runner') {
+          sorted.sort((a, b) => a.runner.localeCompare(b.runner));
+        } else {
+          sorted.sort((a, b) => a.timeMs - b.timeMs);
+        }
+
+        return sorted;
+      }
+
+      // =========================================================================
+      // RENDERING LEADERBOARD & RULES
+      // =========================================================================
+      function renderSummaryStats() {
+        const sortedAll = [...state.records].sort((a, b) => a.timeMs - b.timeMs);
+        const wrEl = document.getElementById('statWrTime');
+        const holderEl = document.getElementById('statWrHolder');
+        const totalEl = document.getElementById('statTotalRuns');
+        const catEl = document.getElementById('statActiveCategories');
+
+        if (sortedAll.length > 0) {
+          wrEl.textContent = formatFullSpeedrunTime(sortedAll[0].timeMs);
+          holderEl.textContent = sortedAll[0].runner;
+        } else {
+          wrEl.textContent = '--:--:--.--';
+          holderEl.textContent = 'none';
+        }
+
+        totalEl.textContent = String(Math.min(state.records.length, 10));
+
+        const activeCats = new Set(
+          state.records
+            .map((r) => r.category)
+            .filter((c) => ['Any%', 'Glitchless', 'Shortcuts Allowed'].includes(c))
+        );
+        catEl.textContent = `${activeCats.size} / 3`;
+      }
+
+      function renderCategoryTabs() {
+        const container = document.getElementById('categoryTabsContainer');
+        container.innerHTML = CATEGORIES.map((cat) => {
+          const isActive = state.selectedCategory === cat;
+          const cls = isActive
+            ? 'bg-violetGlow text-white border-neonPurple shadow-sm shadow-violetGlow/35'
+            : 'bg-voidBlack/85 text-purple-200/80 hover:text-white border-violetBorder hover:border-neonPurple/50';
+          return `
+            <button type="button" data-cat-tab="${escapeHtml(cat)}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border whitespace-nowrap transition cursor-pointer ${cls}">
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-cat-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.selectedCategory = btn.getAttribute('data-cat-tab');
+            renderLeaderboard();
+          });
+        });
+      }
+
+      function openRunDetailsModal(rank, rec) {
+        const modal = document.getElementById('runDetailsModal');
+        const badge = document.getElementById('detailRankBadge');
+        const title = document.getElementById('detailRunnerTitle');
+        const body = document.getElementById('runDetailsBody');
+
+        badge.textContent = `${getOrdinalLabel(rank)} Place${rank === 1 ? ' • World Record' : ''}`;
+        title.textContent = rec.runner;
+
+        const safeProof =
+          rec.proofUrl && /^https?:\/\//i.test(rec.proofUrl.trim()) ? rec.proofUrl.trim() : '';
+
+        body.innerHTML = `
+          <div class="grid grid-cols-2 gap-3 bg-voidBlack/80 border border-violetBorder rounded-xl p-3.5">
+            <div>
+              <div class="text-[11px] font-mono text-purple-300/70 uppercase">Time</div>
+              <div class="text-base font-black text-amber-300 tabular-nums-mono mt-0.5">${formatFullSpeedrunTime(rec.timeMs)}</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-mono text-purple-300/70 uppercase">Category / Refresh</div>
+              <div class="text-sm font-bold text-white mt-0.5">${escapeHtml(rec.category)} • ${escapeHtml(rec.refreshRate || '90Hz')}</div>
+            </div>
+          </div>
+          <div>
+            <div class="text-[11px] font-mono text-purple-300/70 uppercase mb-1">Proof Video</div>
+            ${
+              safeProof
+                ? `<a href="${escapeHtml(safeProof)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-softLavender hover:text-white underline break-all">${escapeHtml(safeProof)} ↗</a>`
+                : `<span class="text-purple-400/70">No proof link provided</span>`
+            }
+          </div>
+          <div>
+            <div class="text-[11px] font-mono text-purple-300/70 uppercase mb-1">Notes</div>
+            <p class="text-purple-200/85 bg-voidBlack/60 border border-violetBorder/70 rounded-xl p-3">${rec.notes ? escapeHtml(rec.notes) : 'No additional notes.'}</p>
+          </div>
+        `;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function renderLeaderboardTable() {
+        const tbody = document.getElementById('leaderboardTableBody');
+        const countBadge = document.getElementById('rankedCountBadge');
+        const matches = getFilteredSortedRecords().slice(0, 10);
+
+        countBadge.textContent = `${matches.length} / 10 ranked`;
+        const wrMs = matches.length > 0 ? matches[0].timeMs : null;
+
+        const rows = [];
+        for (let i = 0; i < 10; i++) {
+          const rank = i + 1;
+          const ordinal = getOrdinalLabel(rank);
+          const rec = matches[i] || null;
+
+          if (!rec) {
+            rows.push(`
+              <tr class="bg-voidBlack/35 text-purple-300/50">
+                <td class="py-3 px-4 sm:px-5 font-mono font-bold text-purple-400/60">${ordinal}</td>
+                <td class="py-3 px-4 font-mono">none</td>
+                <td class="py-3 px-4 font-mono">—</td>
+                <td class="py-3 px-4 font-mono">—</td>
+                <td class="py-3 px-4 font-mono tabular-nums-mono">--:--:--.--</td>
+                <td class="py-3 px-4 font-mono">—</td>
+                <td class="py-3 px-4 sm:px-5 text-right font-mono">—</td>
+              </tr>
+            `);
+            continue;
+          }
+
+          const isFirst = rank === 1;
+          const gapText = isFirst
+            ? 'WR'
+            : `+${((rec.timeMs - wrMs) / 1000).toFixed(2)}s`;
+
+          const rowCls = isFirst
+            ? 'bg-gradient-to-r from-violetGlow/25 via-neonPurple/10 to-transparent hover:bg-violetGlow/30 cursor-pointer'
+            : 'hover:bg-elevatedPurple/45 cursor-pointer';
+
+          const rankCls = isFirst
+            ? 'text-amber-300 font-black'
+            : rank <= 3
+            ? 'text-softLavender font-extrabold'
+            : 'text-purple-200 font-bold';
+
+          const safeProof =
+            rec.proofUrl && /^https?:\/\//i.test(rec.proofUrl.trim()) ? rec.proofUrl.trim() : '';
+          const proofHtml = safeProof
+            ? `<a href="${escapeHtml(safeProof)}" target="_blank" rel="noopener noreferrer" data-stop-detail="true" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-elevatedPurple hover:bg-violetGlow/40 border border-violetBorder text-xs font-semibold text-softLavender hover:text-white transition">Watch ↗</a>`
+            : `<span class="text-xs text-purple-400/60">—</span>`;
+
+          rows.push(`
+            <tr data-rank-idx="${i}" class="transition ${rowCls}">
+              <td class="py-3.5 px-4 sm:px-5 font-mono ${rankCls}">
+                <div class="flex items-center gap-1.5">
+                  <span>${ordinal}</span>
+                  ${isFirst ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/45">WR</span>` : ''}
+                </div>
+              </td>
+              <td class="py-3.5 px-4 font-extrabold text-white">${escapeHtml(rec.runner)}</td>
+              <td class="py-3.5 px-4">
+                <span class="text-xs font-mono px-2 py-0.5 rounded-md bg-voidBlack text-purple-200 border border-violetBorder">
+                  ${escapeHtml(rec.category)}
+                </span>
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs text-softLavender">${escapeHtml(rec.refreshRate || '90Hz')}</td>
+              <td class="py-3.5 px-4 font-mono font-extrabold tabular-nums-mono ${isFirst ? 'text-amber-300' : 'text-white'}">
+                ${formatFullSpeedrunTime(rec.timeMs)}
+              </td>
+              <td class="py-3.5 px-4 font-mono text-xs tabular-nums-mono ${isFirst ? 'text-amber-300 font-bold' : 'text-purple-300/80'}">
+                ${gapText}
+              </td>
+              <td class="py-3.5 px-4 sm:px-5 text-right">${proofHtml}</td>
+            </tr>
+          `);
+        }
+
+        tbody.innerHTML = rows.join('');
+
+        tbody.querySelectorAll('tr[data-rank-idx]').forEach((tr) => {
+          tr.addEventListener('click', (e) => {
+            if (e.target && e.target.closest('[data-stop-detail="true"]')) {
+              return;
+            }
+            const idx = parseInt(tr.getAttribute('data-rank-idx'), 10);
+            const runObj = matches[idx];
+            if (runObj) {
+              openRunDetailsModal(idx + 1, runObj);
+            }
+          });
+        });
+      }
+
+      function renderRulesGrid() {
+        const grid = document.getElementById('rulesListGrid');
+        grid.innerHTML = OFFICIAL_RULES.map((rule) => {
+          const badgeCls = rule.strict
+            ? 'bg-neonPurple/20 text-softLavender border-neonPurple/40'
+            : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35';
+          const badgeLabel = rule.strict ? 'Strict Rule' : 'Allowed';
+
+          return `
+            <div class="bg-voidBlack/75 border border-violetBorder rounded-2xl p-4 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-mono text-xs font-extrabold text-amber-300">
+                  ${escapeHtml(rule.order)} Rule: <span class="text-white font-sans font-extrabold text-sm ml-1">${escapeHtml(rule.title)}</span>
+                </div>
+                <span class="text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border shrink-0 ${badgeCls}">
+                  ${badgeLabel}
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-purple-200/85 leading-relaxed">
+                ${escapeHtml(rule.detail)}
+              </p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderLeaderboard() {
+        renderSummaryStats();
+        renderCategoryTabs();
+        renderLeaderboardTable();
+      }
+
+      // =========================================================================
+      // ADMIN STUDIO (#admin)
+      // =========================================================================
+      function buildRecordsJsonString() {
+        return JSON.stringify(
+          {
+            map: 'AquaTiles',
+            game: 'OG Fun Monke Horror',
+            creator: '@verikoolguy',
+            records: state.records
+          },
+          null,
+          2
+        );
+      }
+
+      function renderAdminStudio() {
+        document.getElementById('adminRunsCount').textContent = String(state.records.length);
+        document.getElementById('adminJsonTextarea').value = buildRecordsJsonString();
+
+        const listEl = document.getElementById('adminRunsList');
+        if (state.records.length === 0) {
+          listEl.innerHTML = `<div class="p-4 text-xs font-mono text-purple-300/65">No runs stored yet. Add a run or load sample runs.</div>`;
+          return;
+        }
+
+        const sorted = [...state.records].sort((a, b) => a.timeMs - b.timeMs);
+        listEl.innerHTML = sorted
+          .map(
+            (rec, idx) => `
+          <div class="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono font-bold text-softLavender">#${idx + 1}</span>
+                <span class="font-extrabold text-sm text-white">${escapeHtml(rec.runner)}</span>
+                <span class="font-mono font-bold text-amber-300">${formatFullSpeedrunTime(rec.timeMs)}</span>
+                <span class="px-2 py-0.5 rounded bg-elevatedPurple border border-violetBorder text-[11px] font-mono text-purple-200">${escapeHtml(rec.category)}</span>
+                <span class="px-2 py-0.5 rounded bg-neonPurple/15 border border-neonPurple/30 text-[11px] font-mono text-softLavender">${escapeHtml(rec.refreshRate || '90Hz')}</span>
+              </div>
+              ${rec.notes ? `<div class="text-purple-300/75 mt-1 truncate">${escapeHtml(rec.notes)}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-admin-move-up="${escapeHtml(rec.id)}" class="px-2 py-1 rounded-lg bg-elevatedPurple hover:bg-violetGlow/40 border border-violetBorder text-[11px] font-bold text-white cursor-pointer" title="Move faster (reduce time by 10ms)">-10ms</button>
+              <button type="button" data-admin-move-down="${escapeHtml(rec.id)}" class="px-2 py-1 rounded-lg bg-elevatedPurple hover:bg-violetGlow/40 border border-violetBorder text-[11px] font-bold text-white cursor-pointer" title="Move slower (add 10ms)">+10ms</button>
+              <button type="button" data-admin-edit="${escapeHtml(rec.id)}" class="px-2.5 py-1 rounded-lg bg-elevatedPurple hover:bg-violetGlow/40 border border-violetBorder text-[11px] font-bold text-softLavender cursor-pointer">Edit</button>
+              <button type="button" data-admin-del="${escapeHtml(rec.id)}" class="px-2.5 py-1 rounded-lg bg-voidBlack hover:bg-rose-950/70 border border-rose-500/35 text-[11px] font-bold text-rose-300 cursor-pointer">Delete</button>
+            </div>
+          </div>
+        `
+          )
+          .join('');
+
+        listEl.querySelectorAll('[data-admin-move-up]').forEach((btn) => {
+          btn.addEventListener('click', () => nudgeRunTime(btn.getAttribute('data-admin-move-up'), -10));
+        });
+        listEl.querySelectorAll('[data-admin-move-down]').forEach((btn) => {
+          btn.addEventListener('click', () => nudgeRunTime(btn.getAttribute('data-admin-move-down'), 10));
+        });
+        listEl.querySelectorAll('[data-admin-edit]').forEach((btn) => {
+          btn.addEventListener('click', () => startEditAdminRun(btn.getAttribute('data-admin-edit')));
+        });
+        listEl.querySelectorAll('[data-admin-del]').forEach((btn) => {
+          btn.addEventListener('click', () => deleteAdminRun(btn.getAttribute('data-admin-del')));
+        });
+      }
+
+      function nudgeRunTime(id, deltaMs) {
+        const next = state.records.map((r) => {
+          if (r.id !== id) return r;
+          return { ...r, timeMs: Math.max(10, r.timeMs + deltaMs) };
+        });
+        saveAndPublishRecords(next, 'Adjusted run time and synced #leaderboard.');
+      }
+
+      function resetAdminForm() {
+        document.getElementById('adminEditRunId').value = '';
+        document.getElementById('adminFormHeading').textContent = 'Add Speedrun Record';
+        document.getElementById('adminSubmitRunBtn').textContent = 'Save & Publish Run';
+        document.getElementById('adminCancelEditBtn').classList.add('hidden');
+        document.getElementById('adminTimeError').classList.add('hidden');
+        document.getElementById('adminRunForm').reset();
+      }
+
+      function startEditAdminRun(id) {
+        const rec = state.records.find((r) => r.id === id);
+        if (!rec) return;
+
+        document.getElementById('adminEditRunId').value = rec.id;
+        document.getElementById('adminRunnerInput').value = rec.runner;
+        document.getElementById('adminTimeInput').value = formatFullSpeedrunTime(rec.timeMs);
+        document.getElementById('adminCategorySelect').value = normalizeCategory(rec.category);
+        document.getElementById('adminRefreshSelect').value = rec.refreshRate === '72Hz' ? '72Hz' : '90Hz';
+        document.getElementById('adminProofInput').value = rec.proofUrl || '';
+        document.getElementById('adminNotesInput').value = rec.notes || '';
+        document.getElementById('adminTimeError').classList.add('hidden');
+
+        document.getElementById('adminFormHeading').textContent = `Edit Run: ${rec.runner}`;
+        document.getElementById('adminSubmitRunBtn').textContent = 'Update & Publish Run';
+        document.getElementById('adminCancelEditBtn').classList.remove('hidden');
+      }
+
+      function deleteAdminRun(id) {
+        const filtered = state.records.filter((r) => r.id !== id);
+        if (document.getElementById('adminEditRunId').value === id) {
+          resetAdminForm();
+        }
+        saveAndPublishRecords(filtered, 'Deleted run and updated #leaderboard.');
+      }
+
+      function handleAdminRunSubmit(e) {
+        e.preventDefault();
+        const editId = document.getElementById('adminEditRunId').value.trim();
+        const runner = document.getElementById('adminRunnerInput').value.trim();
+        const rawTime = document.getElementById('adminTimeInput').value.trim();
+        const category = normalizeCategory(document.getElementById('adminCategorySelect').value);
+        const refreshRate = document.getElementById('adminRefreshSelect').value === '72Hz' ? '72Hz' : '90Hz';
+        const proofUrl = document.getElementById('adminProofInput').value.trim();
+        const notes = document.getElementById('adminNotesInput').value.trim();
+
+        const timeMs = parseSpeedrunTimeToMs(rawTime);
+        if (!timeMs) {
+          document.getElementById('adminTimeError').classList.remove('hidden');
+          return;
+        }
+        document.getElementById('adminTimeError').classList.add('hidden');
+
+        if (!runner || !proofUrl) {
+          showToast('Runner and Proof Video URL are required.', 'error');
+          return;
+        }
+
+        let nextRecords;
+        if (editId) {
+          nextRecords = state.records.map((r) =>
+            r.id === editId
+              ? { ...r, runner, timeMs, category, refreshRate, proofUrl, notes }
+              : r
+          );
+        } else {
+          nextRecords = [
+            ...state.records,
+            {
+              id: `at-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              runner,
+              timeMs,
+              category,
+              refreshRate,
+              proofUrl,
+              notes,
+              createdAt: Date.now()
+            }
+          ];
+        }
+
+        resetAdminForm();
+        saveAndPublishRecords(nextRecords, 'Published run to #leaderboard.');
+      }
+
+      function downloadRecordsJson() {
+        const blob = new Blob([buildRecordsJsonString()], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'records.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded records.json', 'purple');
+      }
+
+      function copyRecordsJson() {
+        const helper = document.createElement('textarea');
+        helper.value = buildRecordsJsonString();
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied records.json to clipboard.', 'purple');
+        } catch (_err) {
+          showToast('Could not copy records.json.', 'error');
+        }
+        document.body.removeChild(helper);
+      }
+
+      function applyAdminTextareaJson() {
+        const statusEl = document.getElementById('adminJsonStatus');
+        const raw = document.getElementById('adminJsonTextarea').value;
+        try {
+          const parsed = JSON.parse(raw);
+          const normalized = normalizeRecordsPayload(parsed);
+          saveAndPublishRecords(normalized, 'Applied and published JSON to #leaderboard.');
+          statusEl.textContent = `Published ${normalized.length} record(s).`;
+          statusEl.className = 'text-xs text-emerald-300';
+        } catch (_err) {
+          statusEl.textContent = 'Invalid JSON syntax.';
+          statusEl.className = 'text-xs text-rose-400';
+        }
+      }
+
+      function renderAll() {
+        renderLeaderboard();
+        if (state.activeView === 'admin' && state.adminUnlocked) {
+          renderAdminStudio();
+        }
+      }
+
+      // =========================================================================
+      // EVENT LISTENERS
+      // =========================================================================
+      function bindEvents() {
+        window.addEventListener('hashchange', applyViewRouting);
+        window.addEventListener('storage', (e) => {
+          if (e.key === STORAGE_RECORDS_KEY && e.newValue) {
+            try {
+              state.records = normalizeRecordsPayload(JSON.parse(e.newValue));
+              renderAll();
+            } catch (_err) {
+              // Ignore invalid storage payload
+            }
+          }
+        });
+
+        document.getElementById('reloadJsonBtn').addEventListener('click', () => {
+          initialLoad(true);
+        });
+
+        document.getElementById('searchRunnerInput').addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          renderLeaderboardTable();
+        });
+
+        document.getElementById('sortRecordsSelect').addEventListener('change', (e) => {
+          state.sortBy = e.target.value;
+          renderLeaderboardTable();
+        });
+
+        // Run Details Modal close
+        const detailsModal = document.getElementById('runDetailsModal');
+        document.getElementById('closeRunDetailsBtn').addEventListener('click', () => {
+          detailsModal.classList.add('hidden');
+          detailsModal.classList.remove('flex');
+        });
+        detailsModal.addEventListener('click', (e) => {
+          if (e.target === detailsModal) {
+            detailsModal.classList.add('hidden');
+            detailsModal.classList.remove('flex');
+          }
+        });
+
+        // Admin Password Gate & Lock
+        document.getElementById('adminUnlockForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const inputEl = document.getElementById('adminPasswordInput');
+          const errEl = document.getElementById('adminPasswordError');
+          const digest = await sha256Hex(inputEl.value);
+          if (digest === ADMIN_PASSWORD_SHA256) {
+            state.adminUnlocked = true;
+            inputEl.value = '';
+            errEl.classList.add('hidden');
+            applyViewRouting();
+            showToast('Admin studio unlocked.', 'purple');
+          } else {
+            errEl.classList.remove('hidden');
+          }
+        });
+
+        document.getElementById('lockAdminBtn').addEventListener('click', () => {
+          state.adminUnlocked = false;
+          resetAdminForm();
+          applyViewRouting();
+          showToast('Admin studio locked.', 'purple');
+        });
+
+        // Admin Actions
+        document.getElementById('adminRunForm').addEventListener('submit', handleAdminRunSubmit);
+        document.getElementById('adminCancelEditBtn').addEventListener('click', resetAdminForm);
+        document.getElementById('adminFetchRemoteBtn').addEventListener('click', () => {
+          fetchRemoteOrLocalRecords(true);
+        });
+        document.getElementById('adminToggleSampleBtn').addEventListener('click', () => {
+          saveAndPublishRecords(SAMPLE_RUNS, 'Loaded sample runs and synced #leaderboard.');
+        });
+        document.getElementById('adminClearAllBtn').addEventListener('click', () => {
+          resetAdminForm();
+          saveAndPublishRecords([], 'Cleared all runs and synced #leaderboard.');
+        });
+
+        document.getElementById('adminApplyJsonBtn').addEventListener('click', applyAdminTextareaJson);
+        document.getElementById('adminCopyJsonBtn').addEventListener('click', copyRecordsJson);
+        document.getElementById('adminDownloadJsonBtn').addEventListener('click', downloadRecordsJson);
+      }
+
+      function init() {
+        renderRulesGrid();
+        bindEvents();
+        applyViewRouting();
+        initialLoad(false);
+      }
+
+      window.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
