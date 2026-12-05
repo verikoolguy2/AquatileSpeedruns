@@ -798,6 +798,13 @@
         renderRulesGrid();
         showToast('Saved extra note.', 'purple');
       }
+
+      async function fetchJsonFile(url) {
+        const cacheBustedUrl = `${url}${url.includes('?') ? '&' : '?'}_t=${Date.now()}`;
+        const response = await fetch(cacheBustedUrl, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
         return response.json();
       }
 
